@@ -32,7 +32,7 @@ public class Venta {
     @Enumerated(EnumType.STRING)
     private EstadoVenta estadoVenta;
 
-    @Column(name = "FEHCA", nullable = false)
+    @Column(name = "FECHA", nullable = false)
     private LocalDate fecha;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -51,7 +51,6 @@ public class Venta {
     }
 
     public void cancelar(){
-
         if (this.estadoVenta == EstadoVenta.CANCELADA)
             throw new ConflictoException("La venta ya esta cancelada");
 
