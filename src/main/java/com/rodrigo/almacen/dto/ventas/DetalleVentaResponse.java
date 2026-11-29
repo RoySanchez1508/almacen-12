@@ -1,10 +1,8 @@
 package com.rodrigo.almacen.dto.ventas;
 
-import com.rodrigo.almacen.dto.sucursales.SucursalResponse;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @Schema(description = "Detalle de un producto dentro de una venta")
 public record DetalleVentaResponse(
@@ -21,6 +19,6 @@ public record DetalleVentaResponse(
         BigDecimal precioProducto,
 
         @Schema(description = "Subtotal del producto",example = "15000.00")
-        BigDecimal subtotalProducto
+        BigDecimal subtotal
         ) {
 }
