@@ -2,6 +2,7 @@ package com.rodrigo.almacen.repositories.specs;
 
 import com.rodrigo.almacen.entities.Producto;
 import com.rodrigo.almacen.enums.Categoria;
+import com.rodrigo.almacen.utils.StringCustomUtils;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;
@@ -17,7 +18,7 @@ public class ProductoEspecificaciones {
             }
             return cb.like(
                     cb.lower(root.get("nombre")),
-                    "%" + nombre.trim().toLowerCase() + "%");
+                    "%" + StringCustomUtils.normalizarTexto(nombre.trim()) + "%");
         };
     }
 

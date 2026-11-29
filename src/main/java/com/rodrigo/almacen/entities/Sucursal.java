@@ -8,7 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "SUSCURSALES")
+@Table(name = "SUCURSALES")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter

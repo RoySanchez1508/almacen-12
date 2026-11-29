@@ -24,15 +24,15 @@ public interface VentaRepository extends JpaRepository<Venta, Long> {
             SELECT new com.rodrigo.almacen.dto.reportes.ReporteVentasSucursalResponse(
                 s.id,
                 s.nombre,
-                SUM(d.cantidadProducto * d.precioProducto),
-                SUM(d.cantidadProducto)
+                COALESCE(SUM(d.cantidadProducto * d.precioProducto), 0),
+                COALESCE(SUM(d.cantidadProducto), 0)
            )
-           FROM Venta v
-           JOIN v.sucursal s
-           JOIN v.detalleVentas d
-           WHERE v.estadoVenta = com.rodrigo.almacen.enums.EstadoVenta.REGISTRADA
+           FROM Sucursal s
+           LEFT JOIN Venta v ON v.sucursal = s
+                AND v.estadoVenta = com.rodrigo.almacen.enums.EstadoVenta.REGISTRADA
+           LEFT JOIN v.detalleVentas d
            GROUP BY s.id, s.nombre
-           ORDER BY SUM(d.cantidadProducto * d.precioProducto) DESC
+           ORDER BY COALESCE(SUM(d.cantidadProducto * d.precioProducto), 0) DESC
         """)
     List<ReporteVentasSucursalResponse> reporteVentasSucursal();
 

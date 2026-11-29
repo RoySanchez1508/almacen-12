@@ -2,9 +2,6 @@ package com.rodrigo.almacen.utils;
 
 import com.rodrigo.almacen.exceptions.DatoInvalidException;
 
-import java.awt.*;
-import java.util.Locale;
-
 public class StringCustomUtils {
 
     public static void validarNoVacio(String texto, String mensaje){

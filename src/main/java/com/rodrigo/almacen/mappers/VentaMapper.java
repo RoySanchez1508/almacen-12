@@ -1,13 +1,19 @@
 package com.rodrigo.almacen.mappers;
 
+import com.rodrigo.almacen.dto.ventas.DetalleVentaRequest;
 import com.rodrigo.almacen.dto.ventas.VentaRequest;
 import com.rodrigo.almacen.dto.ventas.VentaResponse;
+import com.rodrigo.almacen.entities.DetalleVenta;
+import com.rodrigo.almacen.entities.Producto;
+import com.rodrigo.almacen.entities.Sucursal;
 import com.rodrigo.almacen.entities.Venta;
 import com.rodrigo.almacen.enums.EstadoVenta;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 @Component
 public class VentaMapper {
@@ -43,5 +49,30 @@ public class VentaMapper {
                 .map(d -> BigDecimal.valueOf(d.getCantidadProducto())
                         .multiply(d.getPrecioProducto()))
                         .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+
+    public Venta requestAEntidad(VentaRequest request, Sucursal sucursal, List<Producto> productos) {
+
+        Venta venta = Venta.builder()
+                .estadoVenta(EstadoVenta.REGISTRADA)
+                .fecha(LocalDate.now())
+                .sucursal(sucursal)
+                .build();
+
+        for (int i = 0; i < request.productos().size(); i++) {
+            DetalleVentaRequest d = request.productos().get(i);
+            Producto producto = productos.get(i);
+
+            DetalleVenta detalle = DetalleVenta.builder()
+                    .venta(venta)
+                    .productos(producto)
+                    .cantidadProducto(d.cantidadProducto())
+                    .precioProducto(producto.getPrecio())
+                    .build();
+
+            venta.agregarDetalle(detalle);
+        }
+        return venta;
     }
 }

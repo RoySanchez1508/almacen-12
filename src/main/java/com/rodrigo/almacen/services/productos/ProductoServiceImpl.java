@@ -9,6 +9,7 @@ import com.rodrigo.almacen.exceptions.RecursoNoEncontradoException;
 import com.rodrigo.almacen.mappers.ProductoMapper;
 import com.rodrigo.almacen.repositories.ProductoRepository;
 import com.rodrigo.almacen.repositories.specs.ProductoEspecificaciones;
+import com.rodrigo.almacen.utils.ValoresNumericosUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.jpa.domain.Specification;
@@ -42,11 +43,12 @@ public class ProductoServiceImpl implements ProductoService{
         if (categoria != null && !categoria.isBlank()){
             cat = Categoria.obtenerCategoriaPorDescripcion(categoria.trim());
         }
-        if (precioMin != null && precioMin.signum()<0) {
-            throw new DatoInvalidException("El precio no puede ser negativo");
+
+        if (precioMin != null) {
+            ValoresNumericosUtils.validarBigDecimalPositivo(precioMin, "El precio minimo no puede ser negativo");
         }
-        if (precioMax != null && precioMax.signum()<0){
-            throw new DatoInvalidException("El precio maximo no puede ser negativo");
+        if (precioMax != null) {
+            ValoresNumericosUtils.validarBigDecimalPositivo(precioMax, "El precio maximo no puede ser negativo");
         }
         if (precioMin != null && precioMax != null && precioMin.compareTo(precioMax) > 0) {
             throw new DatoInvalidException("El precio minimo no puede ser mayor al precio maximo");

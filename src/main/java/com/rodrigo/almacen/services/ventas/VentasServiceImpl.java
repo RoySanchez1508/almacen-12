@@ -19,14 +19,13 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 @Transactional
 @Slf4j
-public class VentasServiceImpl implements VentasService{
+public class VentasServiceImpl implements VentasService {
 
     private final VentaRepository ventaRepository;
 
@@ -75,30 +74,18 @@ public class VentasServiceImpl implements VentasService{
             throw new DatoInvalidException("Hay productos duplicados en la venta");
         }
 
-        Venta venta = Venta.builder()
-                .estadoVenta(EstadoVenta.REGISTRADA)
-                .fecha(LocalDate.now())
-                .sucursal(sucursal)
-                .build();
+        List<Producto> productos = request.productos().stream()
+                .map(d -> productoRepository.findById(d.idProducto())
+                        .orElseThrow(() -> new RecursoNoEncontradoException(
+                                "Producto no encontrado con id: " + d.idProducto()))).toList();
 
-        for (DetalleVentaRequest d : request.productos()) {
 
-            Producto producto = productoRepository.findById(d.idProducto())
-                    .orElseThrow(() -> new RecursoNoEncontradoException(
-                            "Producto no encontrado con id: " + d.idProducto()));
-
-            producto.descontarCantidad(d.cantidadProducto());
-
-            DetalleVenta detalle = DetalleVenta.builder()
-                    .productos(producto)
-                    .cantidadProducto(d.cantidadProducto())
-                    .precioProducto(producto.getPrecio())
-                    .build();
-
-            detalle.asignarVenta(venta);
-            venta.agregarDetalle(detalle);
-
+        for (int i = 0; i < productos.size(); i++) {
+            productos.get(i).descontarCantidad(request.productos().get(i).cantidadProducto());
         }
+
+
+        Venta venta = ventaMapper.requestAEntidad(request, sucursal, productos);
 
         ventaRepository.saveAndFlush(venta);
 
