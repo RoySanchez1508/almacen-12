@@ -1,6 +1,6 @@
 package com.rodrigo.almacen.entities;
 
-import com.rodrigo.almacen.exceptions.DatoInvalidException;
+import com.rodrigo.almacen.exceptions.DatoInvalidoException;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,7 +8,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @Entity
 @Table(name = "DETALLES_VENTAS")
@@ -40,7 +39,7 @@ public class DetalleVenta {
     public void asignarVenta (Venta venta){
 
         if(venta==null)
-            throw new DatoInvalidException("La venta es requerida");
+            throw new DatoInvalidoException("La venta es requerida");
 
         this.venta = venta;
     }

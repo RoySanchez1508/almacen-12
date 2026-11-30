@@ -1,7 +1,7 @@
 package com.rodrigo.almacen.entities;
 
 import com.rodrigo.almacen.enums.Categoria;
-import com.rodrigo.almacen.exceptions.DatoInvalidException;
+import com.rodrigo.almacen.exceptions.DatoInvalidoException;
 import com.rodrigo.almacen.utils.StringCustomUtils;
 import com.rodrigo.almacen.utils.ValoresNumericosUtils;
 import jakarta.persistence.*;
@@ -46,7 +46,7 @@ public class Producto {
         StringCustomUtils.validarTamanio(nombre,5,30,"El nombre es requerido y debe tener entre 5 y 30 caracteres");
 
         if(categoria == null)
-            throw new DatoInvalidException("La categoria es requerida");
+            throw new DatoInvalidoException("La categoria es requerida");
 
         ValoresNumericosUtils.validarBigDecimalPositivo(precio, "El precio es requerido");
         ValoresNumericosUtils.validarEnteroPositivo(cantidad, "La cantidad debe de ser positiva");
@@ -74,7 +74,7 @@ public class Producto {
                 cantidad, "La cantidad debe de ser positiva");
 
         if (cantidad > this.cantidad)
-            throw new DatoInvalidException("La cantidad debe ser menor a la cantidad actual");
+            throw new DatoInvalidoException("La cantidad debe ser menor a la cantidad actual");
 
         this.cantidad -= cantidad;
     }

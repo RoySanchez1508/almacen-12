@@ -27,8 +27,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     // 400: el cliente mandó un dato inválido
-    @ExceptionHandler(DatoInvalidException.class)
-    public ProblemDetail handleDatoInvalido(DatoInvalidException e) {
+    @ExceptionHandler(DatoInvalidoException.class)
+    public ProblemDetail handleDatoInvalido(DatoInvalidoException e) {
         log.warn("Dato inválido: {}", e.getMessage());
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }

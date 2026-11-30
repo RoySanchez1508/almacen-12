@@ -1,6 +1,6 @@
 package com.rodrigo.almacen.enums;
 
-import com.rodrigo.almacen.exceptions.DatoInvalidException;
+import com.rodrigo.almacen.exceptions.DatoInvalidoException;
 import com.rodrigo.almacen.utils.StringCustomUtils;
 import com.rodrigo.almacen.utils.ValoresNumericosUtils;
 import lombok.Getter;
@@ -28,7 +28,7 @@ public enum EstadoVenta {
                 return estadoVenta;
         }
 
-        throw new DatoInvalidException("No exíste una categoria con la descripción: "+descripcion);
+        throw new DatoInvalidoException("No exíste una categoria con la descripción: "+descripcion);
     }
 
     public static EstadoVenta obternerEstadoVentaPorCodigo(Long codigo){
@@ -42,6 +42,6 @@ public enum EstadoVenta {
 
         }
 
-        throw new DatoInvalidException("No existe un estado de venta con el codigo: " + codigo);
+        throw new DatoInvalidoException("No existe un estado de venta con el codigo: " + codigo);
     }
 }

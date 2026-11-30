@@ -4,7 +4,7 @@ import com.rodrigo.almacen.dto.productos.ProductoRequest;
 import com.rodrigo.almacen.dto.productos.ProductoResponse;
 import com.rodrigo.almacen.entities.Producto;
 import com.rodrigo.almacen.enums.Categoria;
-import com.rodrigo.almacen.exceptions.DatoInvalidException;
+import com.rodrigo.almacen.exceptions.DatoInvalidoException;
 import com.rodrigo.almacen.exceptions.RecursoNoEncontradoException;
 import com.rodrigo.almacen.mappers.ProductoMapper;
 import com.rodrigo.almacen.repositories.ProductoRepository;
@@ -51,7 +51,7 @@ public class ProductoServiceImpl implements ProductoService{
             ValoresNumericosUtils.validarBigDecimalPositivo(precioMax, "El precio maximo no puede ser negativo");
         }
         if (precioMin != null && precioMax != null && precioMin.compareTo(precioMax) > 0) {
-            throw new DatoInvalidException("El precio minimo no puede ser mayor al precio maximo");
+            throw new DatoInvalidoException("El precio minimo no puede ser mayor al precio maximo");
         }
 
         Specification<Producto> spec = ProductoEspecificaciones.nombreContiene(nombre)

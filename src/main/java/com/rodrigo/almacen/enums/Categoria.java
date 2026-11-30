@@ -1,11 +1,9 @@
 package com.rodrigo.almacen.enums;
 
-import com.rodrigo.almacen.exceptions.DatoInvalidException;
+import com.rodrigo.almacen.exceptions.DatoInvalidoException;
 import com.rodrigo.almacen.utils.StringCustomUtils;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-
-import java.awt.*;
 
 //clase que almacena constantes
 @RequiredArgsConstructor
@@ -32,6 +30,6 @@ public enum Categoria {
                 return categoria;
         }
 
-        throw  new DatoInvalidException("No exíste una categoria con la descripción: "+descripcion);
+        throw  new DatoInvalidoException("No exíste una categoria con la descripción: "+descripcion);
     }
 }
