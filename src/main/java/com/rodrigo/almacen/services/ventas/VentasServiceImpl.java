@@ -8,7 +8,7 @@ import com.rodrigo.almacen.entities.Producto;
 import com.rodrigo.almacen.entities.Sucursal;
 import com.rodrigo.almacen.entities.Venta;
 import com.rodrigo.almacen.enums.EstadoVenta;
-import com.rodrigo.almacen.exceptions.DatoInvalidException;
+import com.rodrigo.almacen.exceptions.DatoInvalidoException;
 import com.rodrigo.almacen.exceptions.RecursoNoEncontradoException;
 import com.rodrigo.almacen.mappers.VentaMapper;
 import com.rodrigo.almacen.repositories.ProductoRepository;
@@ -71,7 +71,7 @@ public class VentasServiceImpl implements VentasService {
                 .map(DetalleVentaRequest::idProducto).distinct().count();
 
         if (distintos != request.productos().size()){
-            throw new DatoInvalidException("Hay productos duplicados en la venta");
+            throw new DatoInvalidoException("Hay productos duplicados en la venta");
         }
 
         List<Producto> productos = request.productos().stream()

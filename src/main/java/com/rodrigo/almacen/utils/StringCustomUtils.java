@@ -1,12 +1,12 @@
 package com.rodrigo.almacen.utils;
 
-import com.rodrigo.almacen.exceptions.DatoInvalidException;
+import com.rodrigo.almacen.exceptions.DatoInvalidoException;
 
 public class StringCustomUtils {
 
     public static void validarNoVacio(String texto, String mensaje){
         if (texto == null || texto.isBlank())
-            throw new DatoInvalidException(mensaje);
+            throw new DatoInvalidoException(mensaje);
     }
 
     public static void validarTamanio(String texto, Integer min, Integer max, String mensaje){
@@ -14,7 +14,7 @@ public class StringCustomUtils {
         validarNoVacio(texto, mensaje);
 
         if(texto.length() < min || texto.length() > max)
-            throw new DatoInvalidException(mensaje);
+            throw new DatoInvalidoException(mensaje);
     }
 
     public static String normalizarTexto(String texto){

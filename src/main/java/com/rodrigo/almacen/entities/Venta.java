@@ -1,16 +1,14 @@
 package com.rodrigo.almacen.entities;
 
-import com.rodrigo.almacen.enums.Categoria;
 import com.rodrigo.almacen.enums.EstadoVenta;
 import com.rodrigo.almacen.exceptions.ConflictoException;
-import com.rodrigo.almacen.exceptions.DatoInvalidException;
+import com.rodrigo.almacen.exceptions.DatoInvalidoException;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +43,7 @@ public class Venta {
 
     public void  agregarDetalle(DetalleVenta detalleVenta){
         if (detalleVenta == null)
-            throw new DatoInvalidException("El detalle de venta es requerido");
+            throw new DatoInvalidoException("El detalle de venta es requerido");
 
         this.detalleVentas.add(detalleVenta);
     }
